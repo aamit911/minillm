@@ -1,0 +1,352 @@
+{
+    "configuration": {
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "chunk_size": 100,
+        "overlap_size": 20
+    },
+    "original_document_count": 15,
+    "original_dataset_chunks": [
+        {
+            "chunk_id": "DOC001_paragraph_001",
+            "document_id": "DOC001",
+            "title": "Resetting Account Password",
+            "category": "Account Management",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 21,
+            "content": "Customers can reset their account password by selecting forgot password and following the instructions sent to their registered email address."
+        },
+        {
+            "chunk_id": "DOC002_paragraph_001",
+            "document_id": "DOC002",
+            "title": "Tracking an Order",
+            "category": "Order Management",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 16,
+            "content": "Customers can track their orders using the tracking link available in the order confirmation email."
+        },
+        {
+            "chunk_id": "DOC003_paragraph_001",
+            "document_id": "DOC003",
+            "title": "Late Delivery",
+            "category": "Delivery",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 20,
+            "content": "If an order arrives later than the expected delivery date, customers can contact customer support to request assistance."
+        },
+        {
+            "chunk_id": "DOC004_paragraph_001",
+            "document_id": "DOC004",
+            "title": "Product Return Policy",
+            "category": "Returns",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 18,
+            "content": "Customers can return eligible products within the specified return period if the products meet the return conditions."
+        },
+        {
+            "chunk_id": "DOC005_paragraph_001",
+            "document_id": "DOC005",
+            "title": "Refund Processing",
+            "category": "Payments",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 21,
+            "content": "Approved refunds are processed to the original payment method. Processing time depends on the bank or payment provider."
+        },
+        {
+            "chunk_id": "DOC006_paragraph_001",
+            "document_id": "DOC006",
+            "title": "Payment Failure",
+            "category": "Payments",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 25,
+            "content": "If a payment fails but money is deducted from the bank account, the transaction status should be checked before attempting another payment."
+        },
+        {
+            "chunk_id": "DOC007_paragraph_001",
+            "document_id": "DOC007",
+            "title": "Changing Delivery Address",
+            "category": "Delivery",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 18,
+            "content": "Customers may request a delivery address change before their order is dispatched, subject to order eligibility."
+        },
+        {
+            "chunk_id": "DOC008_paragraph_001",
+            "document_id": "DOC008",
+            "title": "Product Warranty",
+            "category": "Product Support",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 21,
+            "content": "Products covered by warranty may qualify for repair or replacement according to the manufacturer's warranty terms."
+        },
+        {
+            "chunk_id": "DOC009_paragraph_001",
+            "document_id": "DOC009",
+            "title": "Canceling an Order",
+            "category": "Order Management",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 13,
+            "content": "Customers can cancel eligible orders before shipment through the order management section."
+        },
+        {
+            "chunk_id": "DOC010_paragraph_001",
+            "document_id": "DOC010",
+            "title": "Damaged Product Received",
+            "category": "Product Support",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 18,
+            "content": "Customers who receive damaged products should report the issue to customer support and provide photographs as evidence."
+        },
+        {
+            "chunk_id": "DOC011_paragraph_001",
+            "document_id": "DOC011",
+            "title": "Updating Email Address",
+            "category": "Account Management",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 17,
+            "content": "Customers can update their registered email address through account settings after completing the required verification process."
+        },
+        {
+            "chunk_id": "DOC012_paragraph_001",
+            "document_id": "DOC012",
+            "title": "Exchange a Product",
+            "category": "Returns",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 16,
+            "content": "Eligible products can be exchanged for another size or variant according to the exchange policy."
+        },
+        {
+            "chunk_id": "DOC013_paragraph_001",
+            "document_id": "DOC013",
+            "title": "Order Not Received",
+            "category": "Delivery",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 24,
+            "content": "If tracking shows that an order was delivered but the customer has not received it, they should contact customer support for investigation."
+        },
+        {
+            "chunk_id": "DOC014_paragraph_001",
+            "document_id": "DOC014",
+            "title": "Discount Coupons",
+            "category": "Promotions",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 17,
+            "content": "Customers can apply valid discount coupons during checkout to receive eligible promotional discounts."
+        },
+        {
+            "chunk_id": "DOC015_paragraph_001",
+            "document_id": "DOC015",
+            "title": "Change Account Phone Number",
+            "category": "Account Management",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 15,
+            "content": "Customers can change their registered phone number through account settings after completing identity verification."
+        }
+    ],
+    "sample_document": {
+        "id": "SAMPLE001",
+        "title": "Comprehensive Return and Refund Policy",
+        "category": "Returns",
+        "content": "\n\nRETURN POLICY\n\nStandard Returns:\n\nCustomers can return eligible products within 30 days\nof purchase. Products must be unused and returned in\ntheir original packaging. Customers must provide the\noriginal purchase invoice when submitting a return request.\n\nReturn Eligibility:\n\nProducts must be in their original condition. Products\nshowing signs of physical damage caused by customers\nmay not qualify for a standard return. All returned\nproducts are subject to quality inspection before approval.\n\nElectronics Exceptions:\n\nElectronics products have a separate return period of\n15 days from the date of purchase. Customers must provide\nthe original invoice and all accessories supplied with\nthe product. Products showing physical damage or signs\nof unauthorized modification may not qualify for return.\n\nDamaged Product Exceptions:\n\nCustomers who receive a damaged product should report\nthe issue to customer support within 48 hours of delivery.\nCustomers must provide photographs showing the damage\nand the original packaging. The support team will review\nthe evidence before approving a replacement or refund.\n\nReturn Request Process:\n\nCustomers can initiate a return request through the\norder management section of their account. The customer\nmust select the relevant order and provide a reason for\nthe return. Once submitted, the request will be reviewed\nby the customer support team.\n\nRefund Processing:\n\nApproved refunds are processed to the original payment\nmethod. Refund processing begins after the returned\nproduct passes quality inspection. The actual time taken\nfor the refund to appear depends on the bank or payment\nprovider.\n\nRefund Exceptions:\n\nShipping charges are not refundable unless the return\nis caused by an error attributable to the company.\nPromotional discounts may be deducted when calculating\nthe final refund amount according to the applicable\npromotion terms.\n\nCustomer Support:\n\nCustomers can contact customer support if they need\nassistance with a return or refund request. Customers\nshould provide their order ID and relevant supporting\ndocuments when contacting the support team.\n\n"
+    },
+    "paragraph_chunks": [
+        {
+            "chunk_id": "SAMPLE001_paragraph_001",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 1,
+            "chunking_strategy": "paragraph",
+            "token_count": 5,
+            "content": "RETURN POLICY\nStandard Returns:"
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_002",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 2,
+            "chunking_strategy": "paragraph",
+            "token_count": 38,
+            "content": "Customers can return eligible products within 30 days\nof purchase. Products must be unused and returned in\ntheir original packaging. Customers must provide the\noriginal purchase invoice when submitting a return request."
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_003",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 3,
+            "chunking_strategy": "paragraph",
+            "token_count": 39,
+            "content": "Return Eligibility:\nProducts must be in their original condition. Products\nshowing signs of physical damage caused by customers\nmay not qualify for a standard return. All returned\nproducts are subject to quality inspection before approval."
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_004",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 4,
+            "chunking_strategy": "paragraph",
+            "token_count": 50,
+            "content": "Electronics Exceptions:\nElectronics products have a separate return period of\n15 days from the date of purchase. Customers must provide\nthe original invoice and all accessories supplied with\nthe product. Products showing physical damage or signs\nof unauthorized modification may not qualify for return."
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_005",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 5,
+            "chunking_strategy": "paragraph",
+            "token_count": 51,
+            "content": "Damaged Product Exceptions:\nCustomers who receive a damaged product should report\nthe issue to customer support within 48 hours of delivery.\nCustomers must provide photographs showing the damage\nand the original packaging. The support team will review\nthe evidence before approving a replacement or refund."
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_006",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 6,
+            "chunking_strategy": "paragraph",
+            "token_count": 48,
+            "content": "Return Request Process:\nCustomers can initiate a return request through the\norder management section of their account. The customer\nmust select the relevant order and provide a reason for\nthe return. Once submitted, the request will be reviewed\nby the customer support team."
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_007",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 7,
+            "chunking_strategy": "paragraph",
+            "token_count": 45,
+            "content": "Refund Processing:\nApproved refunds are processed to the original payment\nmethod. Refund processing begins after the returned\nproduct passes quality inspection. The actual time taken\nfor the refund to appear depends on the bank or payment\nprovider."
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_008",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 8,
+            "chunking_strategy": "paragraph",
+            "token_count": 48,
+            "content": "Refund Exceptions:\nShipping charges are not refundable unless the return\nis caused by an error attributable to the company.\nPromotional discounts may be deducted when calculating\nthe final refund amount according to the applicable\npromotion terms."
+        },
+        {
+            "chunk_id": "SAMPLE001_paragraph_009",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 9,
+            "chunking_strategy": "paragraph",
+            "token_count": 37,
+            "content": "Customer Support:\nCustomers can contact customer support if they need\nassistance with a return or refund request. Customers\nshould provide their order ID and relevant supporting\ndocuments when contacting the support team."
+        }
+    ],
+    "fixed_chunks": [
+        {
+            "chunk_id": "SAMPLE001_fixed_001",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 1,
+            "chunking_strategy": "fixed",
+            "token_count": 100,
+            "content": "RETURN POLICY\n\nStandard Returns:\n\nCustomers can return eligible products within 30 days\nof purchase. Products must be unused and returned in\ntheir original packaging. Customers must provide the\noriginal purchase invoice when submitting a return request.\n\nReturn Eligibility:\n\nProducts must be in their original condition. Products\nshowing signs of physical damage caused by customers\nmay not qualify for a standard return. All returned\nproducts are subject to quality inspection before approval.\n\nElectronics Exceptions:\n\nElectronics products have a separate return period of\n15 days from the date of purchase"
+        },
+        {
+            "chunk_id": "SAMPLE001_fixed_002",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 2,
+            "chunking_strategy": "fixed",
+            "token_count": 100,
+            "content": ". Customers must provide\nthe original invoice and all accessories supplied with\nthe product. Products showing physical damage or signs\nof unauthorized modification may not qualify for return.\n\nDamaged Product Exceptions:\n\nCustomers who receive a damaged product should report\nthe issue to customer support within 48 hours of delivery.\nCustomers must provide photographs showing the damage\nand the original packaging. The support team will review\nthe evidence before approving a replacement or refund.\n\nReturn Request Process:\n\nCustomers can initiate a return request through the\norder management section of their"
+        },
+        {
+            "chunk_id": "SAMPLE001_fixed_003",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 3,
+            "chunking_strategy": "fixed",
+            "token_count": 100,
+            "content": "account. The customer\nmust select the relevant order and provide a reason for\nthe return. Once submitted, the request will be reviewed\nby the customer support team.\n\nRefund Processing:\n\nApproved refunds are processed to the original payment\nmethod. Refund processing begins after the returned\nproduct passes quality inspection. The actual time taken\nfor the refund to appear depends on the bank or payment\nprovider.\n\nRefund Exceptions:\n\nShipping charges are not refundable unless the return\nis caused by an error attributable to"
+        },
+        {
+            "chunk_id": "SAMPLE001_fixed_004",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 4,
+            "chunking_strategy": "fixed",
+            "token_count": 61,
+            "content": "the company.\nPromotional discounts may be deducted when calculating\nthe final refund amount according to the applicable\npromotion terms.\n\nCustomer Support:\n\nCustomers can contact customer support if they need\nassistance with a return or refund request. Customers\nshould provide their order ID and relevant supporting\ndocuments when contacting the support team."
+        }
+    ],
+    "overlap_chunks": [
+        {
+            "chunk_id": "SAMPLE001_overlap_001",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 1,
+            "chunking_strategy": "overlap",
+            "token_count": 100,
+            "content": "RETURN POLICY\n\nStandard Returns:\n\nCustomers can return eligible products within 30 days\nof purchase. Products must be unused and returned in\ntheir original packaging. Customers must provide the\noriginal purchase invoice when submitting a return request.\n\nReturn Eligibility:\n\nProducts must be in their original condition. Products\nshowing signs of physical damage caused by customers\nmay not qualify for a standard return. All returned\nproducts are subject to quality inspection before approval.\n\nElectronics Exceptions:\n\nElectronics products have a separate return period of\n15 days from the date of purchase"
+        },
+        {
+            "chunk_id": "SAMPLE001_overlap_002",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 2,
+            "chunking_strategy": "overlap",
+            "token_count": 100,
+            "content": "approval.\n\nElectronics Exceptions:\n\nElectronics products have a separate return period of\n15 days from the date of purchase. Customers must provide\nthe original invoice and all accessories supplied with\nthe product. Products showing physical damage or signs\nof unauthorized modification may not qualify for return.\n\nDamaged Product Exceptions:\n\nCustomers who receive a damaged product should report\nthe issue to customer support within 48 hours of delivery.\nCustomers must provide photographs showing the damage\nand the original packaging. The support team will review\nthe evidence before approving a replacement or"
+        },
+        {
+            "chunk_id": "SAMPLE001_overlap_003",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 3,
+            "chunking_strategy": "overlap",
+            "token_count": 100,
+            "content": "the damage\nand the original packaging. The support team will review\nthe evidence before approving a replacement or refund.\n\nReturn Request Process:\n\nCustomers can initiate a return request through the\norder management section of their account. The customer\nmust select the relevant order and provide a reason for\nthe return. Once submitted, the request will be reviewed\nby the customer support team.\n\nRefund Processing:\n\nApproved refunds are processed to the original payment\nmethod. Refund processing begins after the returned\nproduct passes quality inspection. The actual"
+        },
+        {
+            "chunk_id": "SAMPLE001_overlap_004",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 4,
+            "chunking_strategy": "overlap",
+            "token_count": 100,
+            "content": "to the original payment\nmethod. Refund processing begins after the returned\nproduct passes quality inspection. The actual time taken\nfor the refund to appear depends on the bank or payment\nprovider.\n\nRefund Exceptions:\n\nShipping charges are not refundable unless the return\nis caused by an error attributable to the company.\nPromotional discounts may be deducted when calculating\nthe final refund amount according to the applicable\npromotion terms.\n\nCustomer Support:\n\nCustomers can contact customer support if they need\nassistance with a return or"
+        },
+        {
+            "chunk_id": "SAMPLE001_overlap_005",
+            "document_id": "SAMPLE001",
+            "title": "Comprehensive Return and Refund Policy",
+            "category": "Returns",
+            "chunk_index": 5,
+            "chunking_strategy": "overlap",
+            "token_count": 41,
+            "content": "applicable\npromotion terms.\n\nCustomer Support:\n\nCustomers can contact customer support if they need\nassistance with a return or refund request. Customers\nshould provide their order ID and relevant supporting\ndocuments when contacting the support team."
+        }
+    ]
+}

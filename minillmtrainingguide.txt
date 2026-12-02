@@ -1,0 +1,405 @@
+============================================================
+MINILLM — TRAINING & RETRAINING GUIDE
+============================================================
+
+PROJECT LOCATION
+----------------
+C:\AI-Tools\MiniLLM
+
+CURRENT MODEL
+-------------
+Model: MiniGPT (character-level language model)
+Architecture: Decoder-only Transformer
+Vocabulary: Character-level
+Context length: 16 characters
+Embedding dimension: 32
+Attention heads: 4
+Transformer layers: 2
+
+Existing checkpoint:
+lesson22_lr_0.01.pth
+
+Existing chat application:
+minillm_chat.py
+
+
+============================================================
+STEP 1: BACK UP THE EXISTING MODEL
+============================================================
+
+Before making changes, preserve your existing checkpoint.
+
+Open PowerShell:
+
+cd C:\AI-Tools\MiniLLM
+
+Create a backup:
+
+Copy-Item lesson22_lr_0.01.pth lesson22_lr_0.01_backup.pth
+
+Do not overwrite the original checkpoint during experiments.
+
+
+============================================================
+STEP 2: PREPARE NEW TRAINING DATA
+============================================================
+
+Create a text file:
+
+C:\AI-Tools\MiniLLM\training_data.txt
+
+Add the new training examples.
+
+Example:
+
+the cat sat on the mat.
+the dog played with a ball.
+the bird flew over the tree.
+the bird sat on a branch.
+the tree stood near the river.
+the cat watched the bird.
+the dog ran in the garden.
+the bird sang in the morning.
+
+IMPORTANT:
+- Use varied, representative examples.
+- Check for spelling errors and unwanted text.
+- Use enough data for the intended learning task.
+- Keep a separate evaluation dataset.
+- Do not assume a few sentences will teach general knowledge.
+
+
+============================================================
+STEP 3: LOAD AND VALIDATE THE DATASET
+============================================================
+
+The training script must:
+
+1. Read training_data.txt.
+2. Check that the file exists and is not empty.
+3. Display the number of characters and examples.
+4. Check for unsupported characters.
+5. Prepare the text for tokenization.
+
+Example Python code:
+
+with open("training_data.txt", "r", encoding="utf-8") as file:
+    text = file.read()
+
+print("Number of characters:", len(text))
+print("Sample data:")
+print(text[:500])
+
+This only loads the data.
+It does not train the model.
+
+
+============================================================
+STEP 4: PREPARE THE TOKENIZER
+============================================================
+
+MiniLLM currently uses character-level tokenization.
+
+Example:
+
+the cat
+
+Each character is converted into an integer ID.
+
+For training from scratch:
+- Build a vocabulary from the complete training corpus.
+- Create character-to-ID and ID-to-character mappings.
+- Use the same mappings during training and inference.
+
+For continued training:
+- Preserve the original vocabulary and character IDs.
+- Check whether new data contains unsupported characters.
+- Do not change existing character IDs.
+- If new characters must be added, update the model architecture
+  and checkpoint carefully.
+
+IMPORTANT:
+The tokenizer and model must use compatible vocabularies.
+
+
+============================================================
+STEP 5: PREPARE TRAINING EXAMPLES
+============================================================
+
+The model learns to predict the next character.
+
+Example:
+
+Input:             the ca
+Expected output:   t
+
+The training script must:
+
+1. Convert text into token IDs.
+2. Create input and target sequences.
+3. Use the configured context length.
+4. Split data into training and validation sets.
+5. Prepare batches for training.
+
+Use the same data-processing logic as the existing MiniLLM
+implementation, unless you intentionally change the design.
+
+
+============================================================
+STEP 6: CHOOSE THE TRAINING STRATEGY
+============================================================
+
+OPTION A: TRAIN FROM SCRATCH
+----------------------------
+
+1. Initialize a new model.
+2. Prepare a vocabulary from the new training corpus.
+3. Train using the new model parameters.
+4. Evaluate the model.
+5. Save a new checkpoint.
+
+Use this approach when:
+- You want to experiment with a new vocabulary.
+- You want to change the architecture.
+- You want to train on a new or combined dataset.
+
+If you want to preserve previous patterns, include suitable
+examples from the original dataset.
+
+The new model does not automatically inherit the old weights.
+
+
+OPTION B: CONTINUE TRAINING
+---------------------------
+
+1. Recreate the original model architecture.
+2. Load the existing checkpoint.
+3. Preserve the original vocabulary and mappings.
+4. Prepare additional training data.
+5. Continue optimization using the new examples.
+6. Evaluate the updated model.
+7. Save the updated model to a new checkpoint.
+
+Existing checkpoint:
+
+lesson22_lr_0.01.pth
+
+Recommended output checkpoint:
+
+minillm_continued.pth
+
+IMPORTANT:
+The model architecture and parameter shapes must match the
+checkpoint.
+
+Continuing training only on new examples may weaken previously
+learned patterns. Mixing suitable old and new examples can help
+preserve them.
+
+The exact training code depends on the structure of the
+existing training script and checkpoint.
+
+
+============================================================
+STEP 7: TRAIN THE MODEL
+============================================================
+
+The training script should:
+
+1. Load the dataset.
+2. Prepare token IDs and training sequences.
+3. Initialize a new model OR load the existing model.
+4. Define the loss function.
+5. Define the optimizer.
+6. Run the training loop.
+7. Track training loss.
+8. Track validation loss.
+9. Save the best model checkpoint.
+
+For a language model:
+- The usual objective is next-token prediction.
+- Cross-entropy loss is commonly used.
+- AdamW is a common optimizer.
+
+Do not assume that more training is always better.
+
+Monitor validation loss and inspect generated text.
+
+
+============================================================
+STEP 8: EVALUATE THE MODEL
+============================================================
+
+Test the model using data that was not included in training.
+
+Check:
+
+1. Training loss.
+2. Validation loss.
+3. Quality of generated text.
+4. Spelling and grammar patterns.
+5. Repetition.
+6. Whether new patterns appear.
+7. Whether previously learned patterns are retained.
+
+Interpretation:
+
+Training loss decreases, validation loss decreases:
+The model may be learning useful patterns.
+
+Training loss decreases, validation loss increases:
+The model may be overfitting.
+
+Both losses remain high:
+The model may be undertrained, the data may be difficult,
+or the training setup may need adjustment.
+
+Low loss does not guarantee high-quality generated text.
+
+
+============================================================
+STEP 9: SAVE THE UPDATED CHECKPOINT
+============================================================
+
+Save the trained model to a new filename.
+
+Example:
+
+minillm_continued.pth
+
+Keep track of:
+
+- Model weights.
+- Vocabulary and token-ID mappings.
+- Model architecture and configuration.
+- Training dataset version.
+- Training settings.
+- Evaluation results.
+
+Do not overwrite the original checkpoint until you have
+evaluated the new model and decided to keep it.
+
+The checkpoint and tokenizer must remain compatible.
+
+
+============================================================
+STEP 10: UPDATE THE CHAT APPLICATION
+============================================================
+
+Current application:
+
+minillm_chat.py
+
+Current checkpoint:
+
+lesson22_lr_0.01.pth
+
+If the new checkpoint is:
+
+minillm_continued.pth
+
+Update the checkpoint path in the chat application.
+
+Also make sure the application uses the correct:
+- Vocabulary.
+- Character-to-ID mapping.
+- Model architecture.
+- Context length.
+- Model configuration.
+
+Changing only the checkpoint filename is not sufficient
+if the vocabulary or architecture has changed.
+
+
+============================================================
+STEP 11: RUN THE UPDATED MODEL
+============================================================
+
+Open PowerShell:
+
+cd C:\AI-Tools\MiniLLM
+
+Run:
+
+python minillm_chat.py
+
+Test familiar prompts and prompts related to the new data.
+
+Compare the results with the original model.
+
+If the application reports a checkpoint-loading error,
+verify the checkpoint path, architecture, and vocabulary.
+
+
+============================================================
+STEP 12: COMPARE OLD AND NEW MODELS
+============================================================
+
+Evaluate both models using the same prompts and test data.
+
+Compare:
+
+- Validation loss.
+- Generated text quality.
+- Ability to reproduce new patterns.
+- Retention of old patterns.
+- Repetition and malformed text.
+- Training time.
+
+Choose the model based on evaluation results, not merely
+because it was trained most recently.
+
+
+============================================================
+KEY DIFFERENCES
+============================================================
+
+TRAINING FROM SCRATCH
+- Starts with new model weights.
+- Learns from the selected training corpus.
+- Can use a newly constructed vocabulary.
+
+CONTINUED TRAINING
+- Starts from an existing checkpoint.
+- Updates previously learned weights.
+- Normally requires compatible architecture and vocabulary.
+
+FINE-TUNING
+- A form of further training on a more specific dataset or task.
+- Commonly used to adapt pretrained models.
+
+INFERENCE
+- Generates output using a trained model.
+- Does not update model weights.
+
+
+============================================================
+RECOMMENDED WORKFLOW FOR THIS PROJECT
+============================================================
+
+1. Back up the existing checkpoint.
+2. Prepare training_data.txt.
+3. Inspect and validate the data.
+4. Decide whether to train from scratch or continue training.
+5. Create a separate training script.
+6. Preserve tokenizer and architecture compatibility.
+7. Train the model.
+8. Evaluate it on held-out data.
+9. Save the best checkpoint under a new name.
+10. Update the chat application.
+11. Test the new model.
+12. Compare it with the original model.
+13. Keep the better-performing checkpoint.
+
+IMPORTANT FINAL NOTE:
+
+This document describes the workflow, not a complete,
+ready-to-run retraining implementation.
+
+Before training, inspect the existing lesson22.py code and
+checkpoint structure to ensure the new training script
+matches the current MiniLLM architecture.
+
+============================================================
+END OF GUIDE
+============================================================
